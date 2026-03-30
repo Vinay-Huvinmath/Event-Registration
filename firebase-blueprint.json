@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "Represents a student, organizer, or admin in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique ID of the user." },
+        "email": { "type": "string", "format": "email", "description": "The email address of the user." },
+        "displayName": { "type": "string", "description": "The display name of the user." },
+        "role": { "type": "string", "enum": ["student", "organizer", "admin"], "description": "The role of the user." },
+        "photoURL": { "type": "string", "format": "url", "description": "The profile picture URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was created." }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "events": {
+      "title": "Event",
+      "description": "A college event that students can register for.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the event." },
+        "title": { "type": "string", "description": "The title of the event." },
+        "description": { "type": "string", "description": "A detailed description of the event." },
+        "organizerId": { "type": "string", "description": "The ID of the organizer who created the event." },
+        "organizerName": { "type": "string", "description": "The name of the organizer." },
+        "date": { "type": "string", "format": "date-time", "description": "The date and time of the event." },
+        "location": { "type": "string", "description": "The venue or location of the event." },
+        "category": { "type": "string", "description": "The category of the event (e.g., Tech, Cultural, Sports)." },
+        "capacity": { "type": "number", "description": "The maximum number of attendees." },
+        "registeredCount": { "type": "number", "description": "The current number of registered students." },
+        "imageUrl": { "type": "string", "format": "url", "description": "An optional image URL for the event." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the event was created." }
+      },
+      "required": ["id", "title", "organizerId", "date", "location", "capacity", "createdAt"]
+    },
+    "registrations": {
+      "title": "Registration",
+      "description": "A student's registration for an event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the registration." },
+        "eventId": { "type": "string", "description": "The ID of the event." },
+        "studentId": { "type": "string", "description": "The ID of the student who registered." },
+        "studentName": { "type": "string", "description": "The name of the student." },
+        "studentEmail": { "type": "string", "format": "email", "description": "The email of the student." },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"], "description": "The status of the registration." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the registration was created." }
+      },
+      "required": ["id", "eventId", "studentId", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "users", "description": "User profile documents." },
+    "/events/{eventId}": { "schema": "events", "description": "Event documents." },
+    "/registrations/{registrationId}": { "schema": "registrations", "description": "Registration documents." }
+  }
+}
